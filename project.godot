@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Project3"
+run/main_scene="uid://dy50q08wl1jok"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 

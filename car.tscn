@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://d1e7atk50d8ts"]
+
+[ext_resource type="Texture2D" uid="uid://rc3tyepg2tkv" path="res://car.png" id="1_7822p"]
+[ext_resource type="Script" uid="uid://brpg3cwrg528g" path="res://car.gd" id="1_uoj53"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
+size = Vector2(210, 106)
+
+[node name="Car" type="CharacterBody2D" unique_id=1144871173]
+position = Vector2(165, 252)
+script = ExtResource("1_uoj53")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2138636255]
+
+[node name="Car" type="Sprite2D" parent="." unique_id=605966685]
+position = Vector2(0, 1)
+scale = Vector2(3.0937507, 2.895833)
+texture = ExtResource("1_7822p")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=506562521]
+position = Vector2(6, 0)
+shape = SubResource("RectangleShape2D_3fcsw")
