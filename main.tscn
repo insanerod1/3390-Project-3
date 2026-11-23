@@ -7,8 +7,8 @@
 
 [node name="Car" parent="." unique_id=1144871173 instance=ExtResource("2_0xm2m")]
 z_index = 1
-position = Vector2(206, 329)
-scale = Vector2(2, 2)
+position = Vector2(206, 330)
+scale = Vector2(1.0904872, 1.1420524)
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=421392837]
 rotation = -0.0017020954
@@ -16,6 +16,6 @@ repeat_size = Vector2(1126.4, 0)
 autoscroll = Vector2(-200, 0)
 
 [node name="Road" type="Sprite2D" parent="Parallax2D" unique_id=463139732]
-position = Vector2(577.00006, 329.49997)
+position = Vector2(573.4358, 331.9765)
 scale = Vector2(2.2402341, 5.1484365)
 texture = ExtResource("1_ig7tw")
