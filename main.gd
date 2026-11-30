@@ -1,0 +1,94 @@
+extends Node2D
+
+# Assign obstacle.tscn in the Inspector.
+@export var obstacle_scene: PackedScene
+
+# Centers of the five lanes.
+@export var lane_positions: Array[float] = [
+	115.0,
+	223.0,
+	331.0,
+	440.5,
+	550.0
+]
+
+# Seconds between obstacle spawns.
+@export var minimum_delay = 3.0
+@export var maximum_delay = 5.0
+@export var spawn_margin = 200.0
+
+var lives = 5
+var game_over = false
+var spawn_countdown = 2.0
+
+@onready var car = $Car
+@onready var road = $Parallax2D
+@onready var obstacles = $Obstacles
+@onready var lives_label = $HUD/LivesLabel
+
+
+func _ready():
+	update_stars()
+
+
+func _process(delta):
+	# Stop moving and spawning obstacles after losing all lives.
+	if game_over:
+		return
+
+	# Match the road to the car's driving speed.
+	road.autoscroll = Vector2(-car.driving_speed, 0.0)
+
+	for obstacle in obstacles.get_children():
+		obstacle.position.x -= car.driving_speed * delta
+
+		# Remove obstacles after they leave the screen.
+		if obstacle.position.x < -spawn_margin:
+			obstacle.queue_free()
+
+	# Count down to the next obstacle.
+	spawn_countdown -= delta
+
+	if spawn_countdown <= 0.0:
+		spawn_obstacle()
+		spawn_countdown = randf_range(
+			minimum_delay, maximum_delay
+		)
+
+
+func spawn_obstacle():
+	if obstacle_scene == null or lane_positions.is_empty():
+		return
+
+	# Create an obstacle and listen for its collision signal.
+	var obstacle = obstacle_scene.instantiate()
+	obstacle.hit_player.connect(lose_life)
+	obstacles.add_child(obstacle)
+
+	# Spawn beyond the right edge in a random lane.
+	obstacle.position = Vector2(
+		get_viewport_rect().size.x + spawn_margin,
+		lane_positions.pick_random()
+	)
+
+
+func update_stars():
+	# Replace a filled star with an empty star for each lost life.
+	lives_label.text = "★".repeat(lives) + "☆".repeat(5 - lives)
+
+
+func lose_life():
+	if game_over:
+		return
+
+	lives -= 1
+	update_stars()
+
+	if lives == 0:
+		game_over = true
+		lives_label.text = "☆☆☆☆☆  GAME OVER"
+
+		# Stop the road and the car.
+		road.autoscroll = Vector2.ZERO
+		car.velocity = Vector2.ZERO
+		car.set_physics_process(false)

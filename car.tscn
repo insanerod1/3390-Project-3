@@ -7,16 +7,19 @@
 size = Vector2(178, 93)
 
 [node name="Car" type="CharacterBody2D" unique_id=1144871173]
-position = Vector2(165, 252)
+position = Vector2(131, 290)
 script = ExtResource("1_uoj53")
+forward_movement = 250.0
+backward_movement = 250.0
+movement_acceleration = 800.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2138636255]
 
 [node name="Car" type="Sprite2D" parent="." unique_id=605966685]
-position = Vector2(1.000001, -1.0000033)
+position = Vector2(-4, 0)
 scale = Vector2(2.4531252, 2.3281252)
 texture = ExtResource("1_7822p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=506562521]
-position = Vector2(6, -3)
+position = Vector2(-1, -2)
 shape = SubResource("RectangleShape2D_3fcsw")

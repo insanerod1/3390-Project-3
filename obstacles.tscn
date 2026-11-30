@@ -1,10 +1,18 @@
 [gd_scene format=3 uid="uid://1o7au4x64xy7"]
 
 [ext_resource type="Texture2D" uid="uid://byotff0y7fxg0" path="res://tire_fire.png" id="1_car6s"]
+[ext_resource type="Script" uid="uid://dga64biopeaug" path="res://obstacles.gd" id="1_g48ay"]
 
-[node name="Obstacles" type="Node2D" unique_id=1049043732]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
+size = Vector2(95, 86)
+
+[node name="Obstacles" type="Area2D" unique_id=806214077]
+script = ExtResource("1_g48ay")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162850986]
-position = Vector2(341, 204.00002)
+position = Vector2(-6, 4)
 scale = Vector2(4.593749, 4.125001)
 texture = ExtResource("1_car6s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=187044487]
+shape = SubResource("RectangleShape2D_3fcsw")

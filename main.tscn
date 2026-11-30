@@ -1,14 +1,25 @@
 [gd_scene format=3 uid="uid://dy50q08wl1jok"]
 
+[ext_resource type="Script" uid="uid://cxhr1r5bmk3cr" path="res://main.gd" id="1_h2yge"]
 [ext_resource type="Texture2D" uid="uid://c8nckuduyq5sp" path="res://Road.png" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://d1e7atk50d8ts" path="res://car.tscn" id="2_0xm2m"]
+[ext_resource type="PackedScene" uid="uid://1o7au4x64xy7" path="res://obstacles.tscn" id="2_1bvp3"]
 
 [node name="Main" type="Node2D" unique_id=1848709968]
+script = ExtResource("1_h2yge")
+obstacle_scene = ExtResource("2_1bvp3")
 
 [node name="Car" parent="." unique_id=1144871173 instance=ExtResource("2_0xm2m")]
 z_index = 1
-position = Vector2(206, 330)
+position = Vector2(100, 331)
 scale = Vector2(1.0904872, 1.1420524)
+cruising_speed = 150.0
+max_driving_speed = 350.0
+forward_movement = 80.0
+backward_movement = 120.0
+right_limit = 600.0
+top_limit = 115.0
+bottom_limit = 550.0
 
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=421392837]
 rotation = -0.0017020954
@@ -16,6 +27,19 @@ repeat_size = Vector2(1126.4, 0)
 autoscroll = Vector2(-200, 0)
 
 [node name="Road" type="Sprite2D" parent="Parallax2D" unique_id=463139732]
-position = Vector2(573.4358, 331.9765)
+position = Vector2(571.43915, 329.97314)
 scale = Vector2(2.2402341, 5.1484365)
 texture = ExtResource("1_ig7tw")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1925973207]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1236840370]
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=1241469820]
+offset_left = 20.0
+offset_top = 5.0
+offset_right = 187.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0, 0.043137256, 1)
+theme_override_font_sizes/font_size = 32
+text = "★ ★ ★ ★ ★"
