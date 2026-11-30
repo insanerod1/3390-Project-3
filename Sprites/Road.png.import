@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds2a2dhwufnyg"
-path="res://.godot/imported/cone.png-4de8d8b12f0405e1d07acb9e266186be.ctex"
+uid="uid://c8nckuduyq5sp"
+path="res://.godot/imported/Road.png-5a65ec90982230b89bdd2be49ba1ec7c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://cone.png"
-dest_files=["res://.godot/imported/cone.png-4de8d8b12f0405e1d07acb9e266186be.ctex"]
+source_file="res://Sprites/Road.png"
+dest_files=["res://.godot/imported/Road.png-5a65ec90982230b89bdd2be49ba1ec7c.ctex"]
 
 [params]
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d1e7atk50d8ts"]
 
-[ext_resource type="Texture2D" uid="uid://rc3tyepg2tkv" path="res://car.png" id="1_7822p"]
-[ext_resource type="Script" uid="uid://brpg3cwrg528g" path="res://car.gd" id="1_uoj53"]
+[ext_resource type="Texture2D" uid="uid://rc3tyepg2tkv" path="res://Sprites/car.png" id="1_7822p"]
+[ext_resource type="Script" uid="uid://brpg3cwrg528g" path="res://Scripts/car.gd" id="1_uoj53"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
 size = Vector2(178, 93)

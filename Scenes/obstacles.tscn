@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://1o7au4x64xy7"]
 
-[ext_resource type="Texture2D" uid="uid://byotff0y7fxg0" path="res://tire_fire.png" id="1_car6s"]
-[ext_resource type="Script" uid="uid://dga64biopeaug" path="res://obstacles.gd" id="1_g48ay"]
+[ext_resource type="Script" uid="uid://dga64biopeaug" path="res://Scripts/obstacles.gd" id="1_q1ohc"]
+[ext_resource type="Texture2D" uid="uid://byotff0y7fxg0" path="res://Sprites/tire_fire.png" id="2_v1lsh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
 size = Vector2(95, 86)
 
 [node name="Obstacles" type="Area2D" unique_id=806214077]
-script = ExtResource("1_g48ay")
+script = ExtResource("1_q1ohc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162850986]
 position = Vector2(-6, 4)
 scale = Vector2(4.593749, 4.125001)
-texture = ExtResource("1_car6s")
+texture = ExtResource("2_v1lsh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=187044487]
 shape = SubResource("RectangleShape2D_3fcsw")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byotff0y7fxg0"
-path="res://.godot/imported/tire_fire.png-51a6ecb18ea9c3c1a3ccd9c6b42a2730.ctex"
+uid="uid://ds2a2dhwufnyg"
+path="res://.godot/imported/cone.png-83d33a2554dc63f7f037793e58b65df9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://tire_fire.png"
-dest_files=["res://.godot/imported/tire_fire.png-51a6ecb18ea9c3c1a3ccd9c6b42a2730.ctex"]
+source_file="res://Sprites/cone.png"
+dest_files=["res://.godot/imported/cone.png-83d33a2554dc63f7f037793e58b65df9.ctex"]
 
 [params]
 

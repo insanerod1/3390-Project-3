@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c07ovqu4bxs4u"
-path="res://.godot/imported/Road_seamless.png-09041903da4e9eb956edf8934fdf2a2e.ctex"
+uid="uid://c546n31asirof"
+path="res://.godot/imported/semi-truck.png-10cbd358116895f36cf7b5e668a54e8d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Road_seamless.png"
-dest_files=["res://.godot/imported/Road_seamless.png-09041903da4e9eb956edf8934fdf2a2e.ctex"]
+source_file="res://Sprites/semi-truck.png"
+dest_files=["res://.godot/imported/semi-truck.png-10cbd358116895f36cf7b5e668a54e8d.ctex"]
 
 [params]
 
