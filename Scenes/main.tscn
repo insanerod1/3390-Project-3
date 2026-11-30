@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://1o7au4x64xy7" path="res://Scenes/obstacles.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://d1e7atk50d8ts" path="res://Scenes/car.tscn" id="3_21xkr"]
 [ext_resource type="Texture2D" uid="uid://c8nckuduyq5sp" path="res://Sprites/Road.png" id="4_6bp64"]
+[ext_resource type="Script" uid="uid://njf8ncym7pg8" path="res://UserInterface/Menus/pause_menu.gd" id="5_kry3j"]
 
 [node name="Main" type="Node2D" unique_id=1848709968]
 script = ExtResource("1_jjvhh")
@@ -43,3 +44,45 @@ offset_bottom = 50.0
 theme_override_colors/font_color = Color(1, 0, 0.043137256, 1)
 theme_override_font_sizes/font_size = 32
 text = "★ ★ ★ ★ ★"
+
+[node name="PauseMenu" type="Control" parent="HUD" unique_id=706309887]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_kry3j")
+
+[node name="ColorRect" type="ColorRect" parent="HUD/PauseMenu" unique_id=1991374809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49803922)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/PauseMenu" unique_id=1381035158]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/PauseMenu/CenterContainer" unique_id=132021038]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseMenu/CenterContainer/PanelContainer" unique_id=184222156]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=795520236]
+layout_mode = 2
+text = "Paused"
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=860686797]
+layout_mode = 2
+text = "Resume"
+
+[node name="TitleButton" type="Button" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=606933682]
+layout_mode = 2
+text = "Main Menu"
