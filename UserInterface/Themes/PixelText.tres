@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dnyl5ghw2kltg"]
+
+[ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="1_o6brl"]
+
+[resource]
+RichTextLabel/fonts/normal_font = ExtResource("1_o6brl")

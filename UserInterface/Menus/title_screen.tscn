@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://bk3wv8qdwatl"]
+
+[ext_resource type="PackedScene" uid="uid://cldva1mmpmgn5" path="res://UserInterface/Buttons/play_button.tscn" id="1_bsw1b"]
+[ext_resource type="Theme" uid="uid://ddk8jcvk53bqv" path="res://UserInterface/Themes/menu_theme.tres" id="1_mg8vi"]
+[ext_resource type="Script" uid="uid://1mkhjfgweocl" path="res://UserInterface/Buttons/play_button.gd" id="3_epldv"]
+
+[sub_resource type="GDScript" id="GDScript_mg8vi"]
+script/source = "extends Button
+
+
+
+
+func _on_pressed() -> void:
+	get_tree().quit()
+"
+
+[node name="TitleScreen" type="Control" unique_id=862768235]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_mg8vi")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1461334684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=836317729]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1080079365]
+layout_mode = 2
+theme_type_variation = &"RichTextLabelTitle"
+bbcode_enabled = true
+text = "[shake rate=15
+ level=5
+]Traffic Sim"
+fit_content = true
+autowrap_mode = 0
+
+[node name="PlayButton" parent="PanelContainer/VBoxContainer" unique_id=391092299 instance=ExtResource("1_bsw1b")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("1_mg8vi")
+theme_override_font_sizes/font_size = 40
+script = ExtResource("3_epldv")
+
+[node name="SettingsButton" parent="PanelContainer/VBoxContainer" unique_id=104714200 instance=ExtResource("1_bsw1b")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 40
+text = "Options"
+
+[node name="QuitButton" parent="PanelContainer/VBoxContainer" unique_id=986320575 instance=ExtResource("1_bsw1b")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 40
+text = "Quit"
+script = SubResource("GDScript_mg8vi")
+
+[connection signal="pressed" from="PanelContainer/VBoxContainer/PlayButton" to="PanelContainer/VBoxContainer/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="PanelContainer/VBoxContainer/QuitButton" to="PanelContainer/VBoxContainer/QuitButton" method="_on_pressed"]
