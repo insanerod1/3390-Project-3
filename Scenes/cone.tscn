@@ -1,14 +1,17 @@
 [gd_scene format=3 uid="uid://bs7mq5fo7j45j"]
 
+[ext_resource type="Script" uid="uid://dsd6b7v44xmtb" path="res://Scripts/cone.gd" id="1_ip2ao"]
 [ext_resource type="Texture2D" uid="uid://ds2a2dhwufnyg" path="res://Sprites/cone.png" id="1_u0elp"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3723f"]
+height = 24.0
 
 [node name="Cone" type="Area2D" unique_id=142954918]
+script = ExtResource("1_ip2ao")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=561408592]
 scale = Vector2(1.5625, 1.4375)
 texture = ExtResource("1_u0elp")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1224927655]
-shape = SubResource("RectangleShape2D_3fcsw")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=170097585]
+shape = SubResource("CapsuleShape2D_3723f")

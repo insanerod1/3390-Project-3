@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b33r2plwsg2g4"]
+
+[ext_resource type="Script" uid="uid://csmnymy2dqjk" path="res://Scripts/semi_truck.gd" id="1_gxtt0"]
+[ext_resource type="Texture2D" uid="uid://c546n31asirof" path="res://Sprites/semi-truck.png" id="2_sm1n0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
+size = Vector2(62, 25)
+
+[node name="SemiTruck" type="Area2D" unique_id=670050068]
+script = ExtResource("1_gxtt0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1112886324]
+texture = ExtResource("2_sm1n0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734118593]
+position = Vector2(-6, -0.5)
+shape = SubResource("RectangleShape2D_3fcsw")

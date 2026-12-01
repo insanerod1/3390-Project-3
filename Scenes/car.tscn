@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://brpg3cwrg528g" path="res://Scripts/car.gd" id="1_uoj53"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
-size = Vector2(178, 93)
+size = Vector2(146, 68)
 
 [node name="Car" type="CharacterBody2D" unique_id=1144871173]
 position = Vector2(131, 290)
@@ -21,5 +21,5 @@ scale = Vector2(2.4531252, 2.3281252)
 texture = ExtResource("1_7822p")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=506562521]
-position = Vector2(-1, -2)
+position = Vector2(-3, 0)
 shape = SubResource("RectangleShape2D_3fcsw")
