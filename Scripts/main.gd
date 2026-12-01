@@ -25,7 +25,12 @@ var spawn_countdown = 2.0
 @onready var road = $Parallax2D
 @onready var obstacles = $Obstacles
 @onready var lives_label = $HUD/LivesLabel
+@onready var pause_menu: Control=$HUD/PauseMenu
 
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("Pause") and not game_over:
+		pause_menu.open_menu()
+		get_viewport().set_input_as_handled()
 
 func _ready():
 	update_stars()
