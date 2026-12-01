@@ -4,6 +4,7 @@
 [ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="2_csgun"]
 [ext_resource type="PackedScene" uid="uid://bluj44ekuuafx" path="res://UserInterface/Menus/player_row.tscn" id="3_t7p4b"]
 [ext_resource type="Script" uid="uid://bf18swp5qmafl" path="res://UserInterface/Menus/return_button.gd" id="4_8bp64"]
+[ext_resource type="Script" uid="uid://c2y8sc4312ukx" path="res://UserInterface/Menus/play_button.gd" id="4_iaj5c"]
 
 [node name="Options_Screen" type="Control" unique_id=537339658]
 layout_mode = 3
@@ -66,7 +67,18 @@ size_flags_vertical = 3
 [node name="CenterContainer" type="CenterContainer" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer" unique_id=285229113]
 layout_mode = 2
 
-[node name="ReturnButton" type="Button" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer" unique_id=60761967]
+[node name="HBoxContainer" type="HBoxContainer" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer" unique_id=114912671]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1878378220]
+custom_minimum_size = Vector2(165, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_csgun")
+theme_override_font_sizes/font_size = 36
+text = "Play"
+script = ExtResource("4_iaj5c")
+
+[node name="ReturnButton" type="Button" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=60761967]
 custom_minimum_size = Vector2(165, 0)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("2_csgun")
@@ -77,4 +89,5 @@ script = ExtResource("4_8bp64")
 [node name="BottomSpacerControl" type="Control" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer" unique_id=2141007445]
 layout_mode = 2
 
-[connection signal="pressed" from="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/ReturnButton" to="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/ReturnButton" method="_on_pressed"]
+[connection signal="pressed" from="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/PlayButton" to="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/ReturnButton" to="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/ReturnButton" method="_on_pressed"]
