@@ -97,3 +97,7 @@ func lose_life():
 		road.autoscroll = Vector2.ZERO
 		car.velocity = Vector2.ZERO
 		car.set_physics_process(false)
+		await get_tree().create_timer(3.0).timeout
+		get_tree().change_scene_to_file(
+			"res://UserInterface/Menus/leaderboard.tscn"
+		)
