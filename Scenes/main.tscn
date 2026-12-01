@@ -1,12 +1,12 @@
 [gd_scene format=3 uid="uid://dy50q08wl1jok"]
 
-[ext_resource type="Script" uid="uid://cxhr1r5bmk3cr" path="res://Scripts/main.gd" id="1_jjvhh"]
-[ext_resource type="PackedScene" uid="uid://1o7au4x64xy7" path="res://Scenes/obstacles.tscn" id="2_jjvhh"]
+[ext_resource type="Script" uid="uid://cxhr1r5bmk3cr" path="res://Scripts/main.gd" id="1_kry3j"]
+[ext_resource type="PackedScene" uid="uid://1o7au4x64xy7" path="res://Scenes/FieryTire.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://d1e7atk50d8ts" path="res://Scenes/car.tscn" id="3_21xkr"]
 [ext_resource type="Texture2D" uid="uid://c8nckuduyq5sp" path="res://Sprites/Road.png" id="4_6bp64"]
 
 [node name="Main" type="Node2D" unique_id=1848709968]
-script = ExtResource("1_jjvhh")
+script = ExtResource("1_kry3j")
 obstacle_scene = ExtResource("2_jjvhh")
 
 [node name="Car" parent="." unique_id=1144871173 instance=ExtResource("3_21xkr")]
@@ -17,6 +17,7 @@ cruising_speed = 150.0
 max_driving_speed = 350.0
 forward_movement = 80.0
 backward_movement = 120.0
+left_limit = 130.0
 right_limit = 600.0
 top_limit = 115.0
 bottom_limit = 550.0
@@ -27,8 +28,8 @@ repeat_size = Vector2(1126.4, 0)
 autoscroll = Vector2(-200, 0)
 
 [node name="Road" type="Sprite2D" parent="Parallax2D" unique_id=463139732]
-position = Vector2(571.43915, 329.97314)
-scale = Vector2(2.2402341, 5.1484365)
+position = Vector2(585.43744, 330.99698)
+scale = Vector2(2.3292072, 5.1484365)
 texture = ExtResource("4_6bp64")
 
 [node name="Obstacles" type="Node2D" parent="." unique_id=1925973207]

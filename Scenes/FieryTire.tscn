@@ -4,9 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://byotff0y7fxg0" path="res://Sprites/tire_fire.png" id="2_v1lsh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
-size = Vector2(95, 86)
+size = Vector2(81, 73)
 
-[node name="Obstacles" type="Area2D" unique_id=806214077]
+[node name="FieryTire" type="Area2D" unique_id=806214077]
 script = ExtResource("1_q1ohc")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1162850986]
@@ -15,4 +15,5 @@ scale = Vector2(4.593749, 4.125001)
 texture = ExtResource("2_v1lsh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=187044487]
+position = Vector2(-6.5, 3.5)
 shape = SubResource("RectangleShape2D_3fcsw")

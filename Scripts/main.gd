@@ -5,7 +5,7 @@ extends Node2D
 
 # Centers of the five lanes.
 @export var lane_positions: Array[float] = [
-	115.0,
+	105.0,
 	223.0,
 	331.0,
 	440.5,
