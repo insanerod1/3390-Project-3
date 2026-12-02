@@ -4,14 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://c546n31asirof" path="res://Sprites/semi-truck.png" id="2_sm1n0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
-size = Vector2(62, 25)
+size = Vector2(41.666668, 17)
 
 [node name="SemiTruck" type="Area2D" unique_id=670050068]
+scale = Vector2(2, 2)
 script = ExtResource("1_gxtt0")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1112886324]
+scale = Vector2(2, 2)
 texture = ExtResource("2_sm1n0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=734118593]
-position = Vector2(-6, -0.5)
+position = Vector2(-12, -0.5)
+scale = Vector2(3, 3)
 shape = SubResource("RectangleShape2D_3fcsw")

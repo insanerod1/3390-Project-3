@@ -1,7 +1,7 @@
 extends Node2D
 
-# Assign obstacle.tscn in the Inspector.
-@export var obstacle_scene: PackedScene
+# Array containing all possible obstacle scenes.
+@export var obstacle_scenes: Array[PackedScene] = []
 
 # Centers of the five lanes.
 @export var lane_positions: Array[float] = [
@@ -62,11 +62,16 @@ func _process(delta):
 
 
 func spawn_obstacle():
-	if obstacle_scene == null or lane_positions.is_empty():
+	if obstacle_scenes.is_empty() or lane_positions.is_empty():
 		return
 
-	# Create an obstacle and listen for its collision signal.
-	var obstacle = obstacle_scene.instantiate()
+	# Randomly select an obstacle scene.
+	var selected_scene = obstacle_scenes.pick_random()
+
+	# Create the selected obstacle.
+	var obstacle = selected_scene.instantiate()
+
+	# Listen for collisions with the player.
 	obstacle.hit_player.connect(lose_life)
 	obstacles.add_child(obstacle)
 

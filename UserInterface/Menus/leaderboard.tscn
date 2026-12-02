@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://bhcr0vwb13ep4"]
+[gd_scene format=3 uid="uid://27wo6yyojkg0"]
 
 [ext_resource type="Theme" uid="uid://ddk8jcvk53bqv" path="res://UserInterface/Themes/menu_theme.tres" id="1_at35y"]
 [ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="2_csgun"]
