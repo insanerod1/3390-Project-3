@@ -1,6 +1,6 @@
 extends Control
 
-var user_scores: leaderboard_scores = leaderboard_scores.new()
+var user_scores: UserScoreList = UserScoreList.new()
 
 
 # Called when the node enters the scene tree for the first time.
@@ -23,5 +23,16 @@ func test_api() -> void:
 		print("no response")
 		return
 	
-	print("Received raw Json: ")
-	print(json_text)
+	var test_scores = UserScoreList.new()
+	
+	var success = test_controller.parse_user_scores(
+		json_text,
+		test_scores
+	)
+	
+	if not success:
+		print("could not parse")
+		return
+	
+	print("user scores: ")
+	print(test_scores.scores)
