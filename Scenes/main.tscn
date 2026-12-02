@@ -3,22 +3,30 @@
 [ext_resource type="Script" uid="uid://cxhr1r5bmk3cr" path="res://Scripts/main.gd" id="1_kry3j"]
 [ext_resource type="PackedScene" uid="uid://1o7au4x64xy7" path="res://Scenes/FieryTire.tscn" id="2_jjvhh"]
 [ext_resource type="PackedScene" uid="uid://d1e7atk50d8ts" path="res://Scenes/car.tscn" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bs7mq5fo7j45j" path="res://Scenes/cone.tscn" id="3_hptm8"]
 [ext_resource type="Texture2D" uid="uid://c8nckuduyq5sp" path="res://Sprites/Road.png" id="4_6bp64"]
+[ext_resource type="PackedScene" uid="uid://b33r2plwsg2g4" path="res://Scenes/SemiTruck.tscn" id="4_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://pbl6kwy280vv" path="res://Scenes/TireStack.tscn" id="5_6iyac"]
 [ext_resource type="Script" uid="uid://njf8ncym7pg8" path="res://UserInterface/Menus/pause_menu.gd" id="5_kry3j"]
 [ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://b4cdimgcyjyow" path="res://Scenes/cars.tscn" id="6_fdnlq"]
 
 [node name="Main" type="Node2D" unique_id=1848709968]
 script = ExtResource("1_kry3j")
-obstacle_scene = ExtResource("2_jjvhh")
+obstacle_scenes = Array[PackedScene]([ExtResource("2_jjvhh"), ExtResource("3_hptm8"), ExtResource("4_d1ilt"), ExtResource("5_6iyac"), ExtResource("6_fdnlq")])
+minimum_delay = 1.0
+maximum_delay = 2.5
+spawn_margin = 100.0
 
 [node name="Car" parent="." unique_id=1144871173 instance=ExtResource("3_21xkr")]
 z_index = 1
 position = Vector2(100, 331)
 scale = Vector2(1.0904872, 1.1420524)
-cruising_speed = 150.0
-max_driving_speed = 350.0
+max_driving_speed = 400.0
+acceleration = 300.0
+slowing_rate = 200.0
 forward_movement = 80.0
-backward_movement = 120.0
+backward_movement = 150.0
 left_limit = 130.0
 right_limit = 600.0
 top_limit = 115.0

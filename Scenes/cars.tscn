@@ -4,18 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://5ua1nqdy7buf" path="res://Sprites/Cop.png" id="2_f1n1r"]
 [ext_resource type="Texture2D" uid="uid://btesihbdbkxgj" path="res://Sprites/BasicCar1.png" id="3_t4xbd"]
 [ext_resource type="Texture2D" uid="uid://burrh2kvrt5b0" path="res://Sprites/BasicCar2.png" id="4_x6o13"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_jrmkd"]
-load_path = "res://.godot/imported/BasicCar3.png-12af2dc2607aca2e319a3d318aea15d4.ctex"
+[ext_resource type="Texture2D" uid="uid://ccvkbuti3wlca" path="res://Sprites/BasicCar3.png" id="5_t4xbd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
 size = Vector2(57.5, 24.5)
 
 [node name="Cars" type="Area2D" unique_id=1336389358]
+position = Vector2(200, 200)
+scale = Vector2(2.5, 2.5)
 script = ExtResource("1_hiy48")
-car_textures = Array[Texture2D]([ExtResource("2_f1n1r"), ExtResource("3_t4xbd"), ExtResource("4_x6o13"), SubResource("CompressedTexture2D_jrmkd")])
+car_textures = Array[Texture2D]([ExtResource("2_f1n1r"), ExtResource("5_t4xbd"), ExtResource("3_t4xbd"), ExtResource("4_x6o13")])
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=642329825]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=981904895]
+texture = ExtResource("2_f1n1r")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=476111979]
 position = Vector2(0.25, -0.25)
