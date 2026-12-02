@@ -2,5 +2,5 @@ extends Button
 
 func _on_pressed() -> void:
 	get_tree().change_scene_to_file(
-        "res://UserInterface/Menus/leaderboard/leaderboard.tscn"
+        "res://UserInterface/Menus/leaderboard.tscn"
 	)
