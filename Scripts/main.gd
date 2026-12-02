@@ -104,5 +104,5 @@ func lose_life():
 		car.set_physics_process(false)
 		await get_tree().create_timer(3.0).timeout
 		get_tree().change_scene_to_file(
-			"res://UserInterface/Menus/leaderboard.tscn"
+			"res://UserInterface/Menus/leaderboard/leaderboard.tscn"
 		)

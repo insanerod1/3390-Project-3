@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://bhcr0vwb13ep4"]
+
+[ext_resource type="Script" uid="uid://2yforjkvpme8" path="res://UserInterface/Menus/leaderboard/leaderboard.gd" id="1_v0dah"]
+[ext_resource type="Theme" uid="uid://ddk8jcvk53bqv" path="res://UserInterface/Themes/menu_theme.tres" id="2_thrba"]
+[ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="3_xlw5s"]
+[ext_resource type="PackedScene" uid="uid://bluj44ekuuafx" path="res://UserInterface/Menus/player_row.tscn" id="4_jtsvm"]
+[ext_resource type="Script" uid="uid://c2y8sc4312ukx" path="res://UserInterface/Menus/play_button.gd" id="5_d8fva"]
+[ext_resource type="Script" uid="uid://bf18swp5qmafl" path="res://UserInterface/Menus/return_button.gd" id="6_he7cs"]
+
+[node name="Options_Screen" type="Control" unique_id=537339658]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_v0dah")
+
+[node name="LeftPanelContainer" type="PanelContainer" parent="." unique_id=1184230569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_thrba")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LeftPanelContainer" unique_id=579031037]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanelContainer/HBoxContainer" unique_id=118675706]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RichTextLabel" type="RichTextLabel" parent="LeftPanelContainer/HBoxContainer/VBoxContainer" unique_id=266138896]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/normal_font = ExtResource("3_xlw5s")
+theme_override_font_sizes/normal_font_size = 50
+text = "Leaderboard"
+fit_content = true
+autowrap_mode = 0
+
+[node name="MarginContainer" type="MarginContainer" parent="LeftPanelContainer/HBoxContainer/VBoxContainer" unique_id=1414486741]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanelContainer/HBoxContainer/VBoxContainer/MarginContainer" unique_id=1339794235]
+layout_mode = 2
+
+[node name="PlayerRow" parent="LeftPanelContainer/HBoxContainer/VBoxContainer/MarginContainer/VBoxContainer" unique_id=1197506623 instance=ExtResource("4_jtsvm")]
+layout_mode = 2
+
+[node name="RightPanelContainer" type="PanelContainer" parent="LeftPanelContainer/HBoxContainer" unique_id=1945395892]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer" unique_id=383886561]
+layout_mode = 2
+
+[node name="TopSpacerControl" type="Control" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer" unique_id=737654696]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CenterContainer" type="CenterContainer" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer" unique_id=285229113]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer" unique_id=114912671]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=1878378220]
+custom_minimum_size = Vector2(165, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xlw5s")
+theme_override_font_sizes/font_size = 36
+text = "Play"
+script = ExtResource("5_d8fva")
+
+[node name="ReturnButton" type="Button" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer" unique_id=60761967]
+custom_minimum_size = Vector2(165, 0)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_xlw5s")
+theme_override_font_sizes/font_size = 36
+text = "Return"
+script = ExtResource("6_he7cs")
+
+[node name="BottomSpacerControl" type="Control" parent="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer" unique_id=2141007445]
+layout_mode = 2
+
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=741457509]
+
+[connection signal="pressed" from="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/PlayButton" to="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/PlayButton" method="_on_pressed"]
+[connection signal="pressed" from="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/ReturnButton" to="LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/CenterContainer/HBoxContainer/ReturnButton" method="_on_pressed"]
