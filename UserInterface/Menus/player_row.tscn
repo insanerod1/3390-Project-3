@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://h0hyqdbdixey"]
+
+[ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="1_aiv4j"]
+
+[node name="PlayerRow" type="HBoxContainer" unique_id=1197506623]
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1411649194]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_fonts/normal_font = ExtResource("1_aiv4j")
+theme_override_font_sizes/normal_font_size = 26
+text = "Rank"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="." unique_id=1677150906]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_stretch_ratio = 4.0
+theme_override_fonts/normal_font = ExtResource("1_aiv4j")
+theme_override_font_sizes/normal_font_size = 26
+text = "Username"
+fit_content = true
+autowrap_mode = 0
+
+[node name="RichTextLabel3" type="RichTextLabel" parent="." unique_id=865401219]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 3.0
+theme_override_fonts/normal_font = ExtResource("1_aiv4j")
+theme_override_font_sizes/normal_font_size = 26
+text = "Score"
+fit_content = true
+autowrap_mode = 0
