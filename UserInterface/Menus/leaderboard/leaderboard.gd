@@ -1,16 +1,13 @@
 extends Control
 
-var user_scores: UserScoreList = UserScoreList.new()
-
-
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	await test_api()
+	await leaderboard_api()
 
 
 
 
-func test_api() -> void:
+func leaderboard_api() -> void:
 	print("starting api test...")
 	var row_scene: PackedScene = preload("res://UserInterface/Menus/leaderboard/player_row.tscn") 
 	var builder = Leaderboard_Builder.new(
