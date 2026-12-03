@@ -4,13 +4,26 @@ extends Control
 @onready var resume_button: Button = $CenterContainer/PanelContainer/VBoxContainer/ResumeButton
 @onready var title_button: Button = $CenterContainer/PanelContainer/VBoxContainer/TitleButton
 
+var pausecomment: String
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	hide()
+	
 
 	resume_button.pressed.connect(_on_resume_pressed)
 	title_button.pressed.connect(_on_title_pressed)
+	
+	var pausecontroller = PauseController.new($HTTPRequest)
+	pausecomment = await pausecontroller.get_json_response("http://127.0.0.1:8080/comments/assistant?event=idle")
+	
+	print(pausecomment)
+	if pausecomment.is_empty():
+		pausecomment = "TRAFFIC SIM"
+		
+	$CenterContainer/PanelContainer/VBoxContainer/pause_comment.text = pausecomment
+	
+	
 
 
 func open_menu() -> void:
