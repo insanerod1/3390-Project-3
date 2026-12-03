@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://1o7au4x64xy7"]
 
-[ext_resource type="Script" uid="uid://dga64biopeaug" path="res://Scripts/obstacles.gd" id="1_q1ohc"]
+[ext_resource type="Script" uid="uid://dga64biopeaug" path="res://Scripts/Obstacles/obstacles.gd" id="1_q1ohc"]
 [ext_resource type="Texture2D" uid="uid://byotff0y7fxg0" path="res://Sprites/tire_fire.png" id="2_v1lsh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]

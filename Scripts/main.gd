@@ -33,6 +33,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _ready():
+	Global.death_obstacle = ""
 	update_stars()
 
 
@@ -65,21 +66,27 @@ func spawn_obstacle():
 	if obstacle_scenes.is_empty() or lane_positions.is_empty():
 		return
 
-	# Randomly select an obstacle scene.
+	# Randomly select an obstacle.
 	var selected_scene = obstacle_scenes.pick_random()
-
-	# Create the selected obstacle.
 	var obstacle = selected_scene.instantiate()
 
-	# Listen for collisions with the player.
-	obstacle.hit_player.connect(lose_life)
+	# Get the obstacle's name.
+	var obstacle_name = selected_scene.resource_path.get_file().get_basename()
+
+	# Connect the collision signal.
+	obstacle.hit_player.connect(lose_life.bind(obstacle_name))
+
 	obstacles.add_child(obstacle)
 
-	# Spawn beyond the right edge in a random lane.
+	# Spawn in a random lane.
 	obstacle.position = Vector2(
 		get_viewport_rect().size.x + spawn_margin,
 		lane_positions.pick_random()
 	)
+
+	print("Spawned obstacle: ", obstacle_name)
+	
+	
 
 
 func update_stars():
@@ -87,22 +94,28 @@ func update_stars():
 	lives_label.text = "★".repeat(lives) + "☆".repeat(5 - lives)
 
 
-func lose_life():
+func lose_life(obstacle_name: String):
 	if game_over:
 		return
-
+		
 	lives -= 1
 	update_stars()
-
+ 	
 	if lives == 0:
 		game_over = true
+		
+		#save obstacle that killed player
+		Global.death_obstacle = obstacle_name
+		
+		 # Print for testing.
+		print("Player died to: ", Global.death_obstacle)
 		lives_label.text = "☆☆☆☆☆  GAME OVER"
 
-		# Stop the road and the car.
+		# Stop the road and the car
 		road.autoscroll = Vector2.ZERO
 		car.velocity = Vector2.ZERO
 		car.set_physics_process(false)
+		
 		await get_tree().create_timer(3.0).timeout
-		get_tree().change_scene_to_file(
-			"res://UserInterface/Menus/leaderboard/leaderboard.tscn"
-		)
+		
+		get_tree().change_scene_to_file("res://UserInterface/Menus/leaderboard.tscn")

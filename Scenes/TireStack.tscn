@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://pbl6kwy280vv"]
 
-[ext_resource type="Script" uid="uid://omc647cgd5dt" path="res://Scripts/tire_stack.gd" id="1_cnhfx"]
+[ext_resource type="Script" uid="uid://omc647cgd5dt" path="res://Scripts/Obstacles/tire_stack.gd" id="1_cnhfx"]
 [ext_resource type="Texture2D" uid="uid://c571tj35cy3xk" path="res://Sprites/tire_stack.png" id="1_wwtjd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3fcsw"]
