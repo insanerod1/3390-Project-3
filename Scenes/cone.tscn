@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bs7mq5fo7j45j"]
 
-[ext_resource type="Script" uid="uid://dsd6b7v44xmtb" path="res://Scripts/cone.gd" id="1_ip2ao"]
+[ext_resource type="Script" uid="uid://dsd6b7v44xmtb" path="res://Scripts/Obstacles/cone.gd" id="1_ip2ao"]
 [ext_resource type="Texture2D" uid="uid://ds2a2dhwufnyg" path="res://Sprites/cone.png" id="1_u0elp"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3723f"]
