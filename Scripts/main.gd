@@ -27,6 +27,7 @@ var spawn_countdown = 2.0
 @onready var lives_label = $HUD/LivesLabel
 @onready var pause_menu: Control=$HUD/PauseMenu
 
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Pause") and not game_over:
 		pause_menu.open_menu()
@@ -35,6 +36,8 @@ func _unhandled_input(event: InputEvent) -> void:
 func _ready():
 	Global.death_obstacle = ""
 	update_stars()
+	
+
 
 
 func _process(delta):
@@ -111,11 +114,18 @@ func lose_life(obstacle_name: String):
 		print("Player died to: ", Global.death_obstacle)
 		lives_label.text = "☆☆☆☆☆  GAME OVER"
 
+		
 		# Stop the road and the car
 		road.autoscroll = Vector2.ZERO
 		car.velocity = Vector2.ZERO
 		car.set_physics_process(false)
 		
-		await get_tree().create_timer(3.0).timeout
+		var gameover = preload("res://UserInterface/Menus/GameOver.tscn").instantiate()
+		
+		$HUD.add_child(gameover)
+		gameover.show()
+		
+		await get_tree().create_timer(5.0).timeout
+		
 		
 		get_tree().change_scene_to_file("res://UserInterface/Menus/leaderboard.tscn")

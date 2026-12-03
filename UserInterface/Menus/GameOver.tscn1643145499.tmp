@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://chng7hhiwekq6"]
+
+[ext_resource type="Script" uid="uid://cwco5g6c5dcj8" path="res://UserInterface/Menus/game_over.gd" id="1_mlsbv"]
+[ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="1_pp5k2"]
+
+[node name="Control" type="Control" unique_id=1662229645]
+visible = false
+top_level = true
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 272.0
+offset_top = 133.0
+offset_right = -219.0
+offset_bottom = -139.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mlsbv")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1543587890]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer" unique_id=1848044915]
+layout_mode = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=125283988]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme_override_fonts/normal_font = ExtResource("1_pp5k2")
+theme_override_font_sizes/normal_font_size = 80
+text = "You Died"
+fit_content = true
+autowrap_mode = 0
+
+[node name="Comment" type="RichTextLabel" parent="PanelContainer/VBoxContainer" unique_id=1071547078]
+layout_mode = 2
+
+[node name="HTTPRequest" type="HTTPRequest" parent="." unique_id=262487016]

@@ -1,0 +1,130 @@
+[gd_scene format=3 uid="uid://dy50q08wl1jok"]
+
+[ext_resource type="Script" uid="uid://cxhr1r5bmk3cr" path="res://Scripts/main.gd" id="1_kry3j"]
+[ext_resource type="PackedScene" uid="uid://1o7au4x64xy7" path="res://Scenes/FieryTire.tscn" id="2_jjvhh"]
+[ext_resource type="PackedScene" uid="uid://d1e7atk50d8ts" path="res://Scenes/car.tscn" id="3_21xkr"]
+[ext_resource type="PackedScene" uid="uid://bs7mq5fo7j45j" path="res://Scenes/cone.tscn" id="3_hptm8"]
+[ext_resource type="Texture2D" uid="uid://c8nckuduyq5sp" path="res://Sprites/Road.png" id="4_6bp64"]
+[ext_resource type="PackedScene" uid="uid://b33r2plwsg2g4" path="res://Scenes/SemiTruck.tscn" id="4_d1ilt"]
+[ext_resource type="PackedScene" uid="uid://pbl6kwy280vv" path="res://Scenes/TireStack.tscn" id="5_6iyac"]
+[ext_resource type="Script" uid="uid://njf8ncym7pg8" path="res://UserInterface/Menus/pause_menu.gd" id="5_kry3j"]
+[ext_resource type="FontFile" uid="uid://c40jf7utwuosv" path="res://UserInterface/Themes/fonts/PixelifySans-VariableFont_wght.ttf" id="6_21xkr"]
+[ext_resource type="PackedScene" uid="uid://b4cdimgcyjyow" path="res://Scenes/cars.tscn" id="6_fdnlq"]
+
+[node name="Main" type="Node2D" unique_id=1848709968]
+script = ExtResource("1_kry3j")
+obstacle_scenes = Array[PackedScene]([ExtResource("2_jjvhh"), ExtResource("3_hptm8"), ExtResource("4_d1ilt"), ExtResource("5_6iyac"), ExtResource("6_fdnlq")])
+minimum_delay = 1.0
+maximum_delay = 2.5
+spawn_margin = 100.0
+
+[node name="Car" parent="." unique_id=1144871173 instance=ExtResource("3_21xkr")]
+z_index = 1
+position = Vector2(100, 331)
+scale = Vector2(1.0904872, 1.1420524)
+max_driving_speed = 400.0
+acceleration = 300.0
+slowing_rate = 200.0
+forward_movement = 80.0
+backward_movement = 150.0
+left_limit = 130.0
+right_limit = 600.0
+top_limit = 115.0
+bottom_limit = 550.0
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=421392837]
+rotation = -0.0017020954
+repeat_size = Vector2(1126.4, 0)
+autoscroll = Vector2(-200, 0)
+
+[node name="Road" type="Sprite2D" parent="Parallax2D" unique_id=463139732]
+position = Vector2(585.43744, 330.99698)
+scale = Vector2(2.3292072, 5.1484365)
+texture = ExtResource("4_6bp64")
+
+[node name="Obstacles" type="Node2D" parent="." unique_id=1925973207]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1236840370]
+
+[node name="LivesLabel" type="Label" parent="HUD" unique_id=1241469820]
+offset_left = 20.0
+offset_top = 5.0
+offset_right = 187.0
+offset_bottom = 50.0
+theme_override_colors/font_color = Color(1, 0, 0.043137256, 1)
+theme_override_font_sizes/font_size = 32
+text = "★ ★ ★ ★ ★"
+
+[node name="PauseMenu" type="Control" parent="HUD" unique_id=706309887]
+process_mode = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("5_kry3j")
+
+[node name="ColorRect" type="ColorRect" parent="HUD/PauseMenu" unique_id=1991374809]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.49803922)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/PauseMenu" unique_id=1381035158]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -46.5
+offset_right = 48.0
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="HUD/PauseMenu/CenterContainer" unique_id=132021038]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/PauseMenu/CenterContainer/PanelContainer" unique_id=184222156]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=795520236]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("6_21xkr")
+theme_override_font_sizes/font_size = 40
+text = "Paused"
+
+[node name="Assistant" type="Label" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=1795566654]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.34509805, 1, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("6_21xkr")
+theme_override_font_sizes/font_size = 28
+text = "Driving Assistant:"
+
+[node name="pause_comment" type="Label" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=918417630]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.34509805, 1, 0.15294118, 1)
+theme_override_fonts/font = ExtResource("6_21xkr")
+theme_override_font_sizes/font_size = 28
+
+[node name="ResumeButton" type="Button" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=860686797]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_21xkr")
+theme_override_font_sizes/font_size = 32
+text = "Resume"
+
+[node name="TitleButton" type="Button" parent="HUD/PauseMenu/CenterContainer/PanelContainer/VBoxContainer" unique_id=606933682]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("6_21xkr")
+theme_override_font_sizes/font_size = 32
+text = "Main Menu"
+
+[node name="HTTPRequest" type="HTTPRequest" parent="HUD/PauseMenu" unique_id=596365857]
