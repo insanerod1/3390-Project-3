@@ -1,11 +1,12 @@
 extends Control
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready():
+	var score = Global.score
+	$LeftPanelContainer/HBoxContainer/RightPanelContainer/VBoxContainer/TopSpacerControl/VBoxContainer/ScoreLabel.text += str(score)
 	await leaderboard_api()
-
-
-
+	
 
 func leaderboard_api() -> void:
 	print("starting api test...")

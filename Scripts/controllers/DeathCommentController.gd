@@ -52,6 +52,4 @@ func parse_comment(json_text: String) -> String:
 	
 	comment = json.data["comment"]
 	
-	
-	
 	return comment
