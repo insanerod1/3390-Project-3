@@ -3,6 +3,12 @@ extends Node2D
 # Array containing all possible obstacle scenes.
 @export var obstacle_scenes: Array[PackedScene] = []
 
+# points earned per second
+@export var points_per_second: int = 10
+
+#keep track of elapsed time
+var score_timer: float = 0.0
+
 # Centers of the five lanes.
 @export var lane_positions: Array[float] = [
 	105.0,
@@ -26,7 +32,7 @@ var spawn_countdown = 2.0
 @onready var obstacles = $Obstacles
 @onready var lives_label = $HUD/LivesLabel
 @onready var pause_menu: Control=$HUD/PauseMenu
-
+@onready var score_label = $HUD/ScoreLabel
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("Pause") and not game_over:
@@ -35,7 +41,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _ready():
 	Global.death_obstacle = ""
+	Global.score = 0
+	score_timer = 0.0
+	
 	update_stars()
+	update_score()
 	
 
 
@@ -44,6 +54,10 @@ func _process(delta):
 	# Stop moving and spawning obstacles after losing all lives.
 	if game_over:
 		return
+		
+	if not get_tree().paused and not pause_menu.visible:
+		increase_score(delta)
+		
 
 	# Match the road to the car's driving speed.
 	road.autoscroll = Vector2(-car.driving_speed, 0.0)
@@ -129,3 +143,18 @@ func lose_life(obstacle_name: String):
 		
 		
 		get_tree().change_scene_to_file("res://UserInterface/Menus/leaderboard.tscn")
+
+func increase_score(delta):
+	#keep track of elapsed gameplay time
+	score_timer += delta
+	
+	#points for every completed second
+	while score_timer >= 1.0:
+		Global.score += points_per_second
+		score_timer -= 1.0
+		update_score()
+
+func update_score():
+	#display current score
+	score_label.text = "Score: " + str(Global.score)
+	
