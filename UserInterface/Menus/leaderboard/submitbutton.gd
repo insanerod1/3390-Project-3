@@ -15,8 +15,9 @@ func _on_pressed() -> void:
 		return
 	
 	
-	controller.post_userscore("http://127.0.0.1:8080/leaderboard/addscore")
-	
+	var result = await controller.post_userscore("http://127.0.0.1:8080/leaderboard/addscore")
+	if !result.is_empty():
+		$"../Error".text = result
 	
 	$"../LineEdit".text = ""
 	#api thing

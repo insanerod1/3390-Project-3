@@ -40,10 +40,12 @@ func post_json_response(url: String, payload: Dictionary) -> String:
 		return result
 
 	var response = await http_request.request_completed
+	var error_message: String = ""
+	var json = JSON.new()
 
-
-	if response[0] != HTTPRequest.RESULT_SUCCESS:
-		result = "Network request failed: " + str(response[0])
-		return result
-
-	return result
+	if json.parse(response[3].get_string_from_utf8()) == OK:
+		if json.data is Dictionary:
+			error_message = str(json.data.get("error", ""))
+	
+	
+	return error_message

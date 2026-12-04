@@ -28,5 +28,5 @@ func leaderboard_api() -> void:
 
 	builder.build_leaderboard(test_scores, success)
 
-	print("user scores: ")
-	print(test_scores.scores)
+	#print("user scores: ")
+	#print(test_scores.scores)
